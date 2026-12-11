@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Elenio García Bustamante</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <style>
+    :root { --bg: #070b14; --text: #e8eef8; --muted: #95a3ba; --border: rgba(148,163,184,.18); --c: #7cc4ff; --v: #a78bfa; --g: #ffc857; }
+    [data-theme="light"] { --bg: #f5f7fb; --text: #0d1526; --muted: #4f5d75; --border: rgba(15,23,42,.12); --c: #1a73d9; --v: #7c3aed; --g: #b7791f; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; padding: 2rem; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; text-align: center; overflow: hidden; }
+    body::before, body::after { content: ""; position: fixed; width: 50vmax; height: 50vmax; border-radius: 50%; filter: blur(90px); opacity: .2; z-index: -1; animation: drift 20s ease-in-out infinite alternate; }
+    body::before { background: var(--c); top: -20vmax; left: -15vmax; }
+    body::after { background: var(--v); bottom: -25vmax; right: -15vmax; animation-delay: -8s; }
+    @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.1); } }
+    .mate { font-size: 5rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; filter: drop-shadow(0 18px 20px rgba(0,0,0,.3)); }
+    .steam { position: relative; height: 40px; }
+    .steam span { position: absolute; left: 50%; bottom: 0; width: 8px; height: 28px; border-radius: 50%; background: var(--muted); opacity: 0; filter: blur(3px); animation: steam 2.6s ease-in infinite; }
+    .steam span:nth-child(2) { margin-left: -14px; animation-delay: .8s; }
+    .steam span:nth-child(3) { margin-left: 12px; animation-delay: 1.6s; }
+    @keyframes steam { 0% { opacity: 0; transform: translateY(10px) scaleX(.6); } 30% { opacity: .35; } 100% { opacity: 0; transform: translateY(-30px) scaleX(1.4); } }
+    @keyframes bob { 50% { transform: translateY(-12px) rotate(-6deg); } }
+    .code { max-width: none; margin: 1rem auto 0; font: 700 clamp(4rem, 16vw, 8rem)/1 "JetBrains Mono", monospace; letter-spacing: -.05em; background: linear-gradient(110deg, var(--c), var(--v) 52%, var(--g)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 { margin: .6rem 0 .5rem; font: 700 clamp(1.5rem, 4.5vw, 2.3rem)/1.15 "Space Grotesk", sans-serif; letter-spacing: -.03em; }
+    p { margin: 0 auto 2rem; max-width: 440px; color: var(--muted); }
+    a { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.4rem; border-radius: 14px; background: linear-gradient(120deg, #7cc4ff, #a5b4fc 55%, #ffd88a); color: #06101f; font-weight: 600; text-decoration: none; transition: transform .25s; }
+    a:hover { transform: translateY(-3px); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="mate" aria-hidden="true">🧉</div>
+    <p class="code">404</p>
+    <h1 id="t">Esta página se fue a cebar un mate</h1>
+    <p id="d">No encontré lo que buscabas, pero el resto del sitio te está esperando.</p>
+    <a href="/" id="b">← Volver al inicio</a>
+  </main>
+  <script>
+    var l = (localStorage.getItem('lang') || navigator.language || 'es').toLowerCase();
+    if (l.indexOf('es') !== 0) {
+      document.documentElement.lang = 'en';
+      document.getElementById('t').textContent = 'This page went out to brew some mate';
+      document.getElementById('d').textContent = "I couldn't find what you were looking for, but the rest of the site is waiting for you.";
+      document.getElementById('b').textContent = '← Back to home';
+    }
+  </script>
+</body>
+</html>

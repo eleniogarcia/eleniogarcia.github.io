@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elenio García Bustamante · Backend Developer</title>
+  <meta name="description" content="Portfolio de Elenio García Bustamante, Backend Developer (Node.js · Python · SQL) de Villa Mercedes, San Luis. Cofundador de SimpleBuy. APIs, bases de datos, pagos y automatización.">
+  <meta name="author" content="Elenio García Bustamante">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://eleniogarcia.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Vista previa al compartir el link (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eleniogarcia.github.io/">
+  <meta property="og:title" content="Elenio García Bustamante · Backend Developer">
+  <meta property="og:description" content="Backend Developer (Node.js · Python · SQL). Cofundador de SimpleBuy. APIs, bases de datos, pagos y automatización desde Villa Mercedes, San Luis, Argentina.">
+  <meta property="og:image" content="https://eleniogarcia.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tema, idioma y preloader antes del primer pintado (evita parpadeos) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        var p = new URLSearchParams(location.search).get('lang');
+        var l = p || localStorage.getItem('lang') || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+        d.lang = l === 'en' ? 'en' : 'es';
+        if (sessionStorage.getItem('visited')) d.classList.add('no-preload');
+        sessionStorage.setItem('visited', '1');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Elenio García Bustamante",
+    "jobTitle": "Backend Developer",
+    "url": "https://eleniogarcia.github.io/",
+    "sameAs": [
+      "https://github.com/eleniogarcia",
+      "https://www.linkedin.com/in/elenio-garcia-bustamante-497587229"
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "Villa Mercedes", "addressRegion": "San Luis", "addressCountry": "AR" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Nacional de Villa Mercedes" },
+    "knowsAbout": ["Node.js", "Express", "Python", "FastAPI", "SQL", "PostgreSQL", "MySQL", "MongoDB", "REST APIs", "Mercado Pago", "Machine Learning"]
+  }
+  </script>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <svg class="pl-logo" viewBox="0 0 260 90">
+      <defs>
+        <linearGradient id="plg" x1="0" x2="1">
+          <stop offset="0" stop-color="#7cc4ff" />
+          <stop offset=".55" stop-color="#a78bfa" />
+          <stop offset="1" stop-color="#ffc857" />
+        </linearGradient>
+      </defs>
+      <text x="50%" y="62" text-anchor="middle">&lt;EG/&gt;</text>
+    </svg>
+    <div class="pl-bar"><span></span></div>
+  </div>
+
+  <!-- Fondo animado -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navegación -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" data-i18n-attr="aria-label:ui.home" aria-label="Ir al inicio">
+        <span class="lt">&lt;</span>elenio<span class="lt">/&gt;</span>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#formacion" data-i18n="nav.education">Formación</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langBtn" type="button" data-i18n-attr="aria-label:ui.lang;title:ui.lang" aria-label="Switch to English">EN</button>
+        <button class="icon-btn theme-btn" id="themeBtn" type="button" data-i18n-attr="aria-label:ui.theme;title:ui.theme" aria-label="Cambiar entre modo claro y oscuro">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" data-i18n-attr="aria-label:ui.menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre-mi" style="--i:0" data-i18n="nav.about">Sobre mí</a>
+    <a href="#experiencia" style="--i:1" data-i18n="nav.experience">Experiencia</a>
+    <a href="#proyectos" style="--i:2" data-i18n="nav.projects">Proyectos</a>
+    <a href="#stack" style="--i:3" data-i18n="nav.stack">Stack</a>
+    <a href="#formacion" style="--i:4" data-i18n="nav.education">Formación</a>
+    <a href="#contacto" style="--i:5" data-i18n="nav.contact">Contacto</a>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="badge intro" style="--i:0"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Disponible para nuevas oportunidades</span></p>
+
+          <h1 class="hero-title">
+            <span class="hello intro" style="--i:1"><span data-i18n="hero.greeting">¡Hola! Soy</span> <span class="wave" aria-hidden="true">👋</span></span>
+            <span class="name">
+              <span class="word"><span class="grad-text" style="--w:0">Elenio</span></span>
+              <span class="word"><span style="--w:1">García</span></span>
+              <span class="word"><span style="--w:2">Bustamante</span></span>
+            </span>
+          </h1>
+
+          <p class="role intro" style="--i:4"><span class="prompt" aria-hidden="true">~/</span><span id="typed">Backend Developer</span><span class="caret" aria-hidden="true"></span></p>
+
+          <p class="hero-desc intro" style="--i:5" data-i18n="hero.desc">Construyo sistemas que andan en producción y resuelven problemas reales de comercios reales: APIs, bases de datos, pagos y automatizaciones. Si algo se hace a mano y se puede automatizar, ahí estoy. 🧉</p>
+
+          <div class="hero-ctas intro" style="--i:6">
+            <a href="#proyectos" class="btn btn-primary magnetic">
+              <span data-i18n="hero.cta1">Ver mis proyectos</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contacto" class="btn btn-ghost magnetic"><span data-i18n="hero.cta2">Charlemos</span> <span aria-hidden="true">🧉</span></a>
+          </div>
+
+          <div class="hero-meta intro" style="--i:7">
+            <span class="loc">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="hero.location">Villa Mercedes, San Luis <img class="flag" src="assets/img/ar.svg" alt="Argentina" width="18" height="12"></span>
+            </span>
+            <span class="sep" aria-hidden="true"></span>
+            <a class="social" href="https://github.com/eleniogarcia" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
+            <a class="social" href="https://www.linkedin.com/in/elenio-garcia-bustamante-497587229" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual intro" style="--i:3" aria-hidden="true">
+          <div class="term-wrap">
+            <div class="terminal" data-tilt="7">
+              <div class="term-bar"><i></i><i></i><i></i><span>elenio@sanluis: ~</span></div>
+              <div class="term-body" id="termBody"></div>
+            </div>
+            <div class="hero-chips" id="heroChips"></div>
+          </div>
+          <div class="notifs" id="notifs"></div>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="scroll-hint" aria-hidden="true" tabindex="-1">
+        <span class="mouse"><span></span></span>
+        <span data-i18n="ui.scroll">Scrolleá</span>
+      </a>
+    </section>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section id="sobre-mi" class="about">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sections.about.eyebrow">// sobre mí</span>
+          <h2 class="section-title" data-i18n="sections.about.title">Mucho gusto 👋</h2>
+        </header>
+
+        <div class="about-grid">
+          <aside class="profile-card spot" data-reveal="left">
+            <div class="avatar">
+              <div class="avatar-ring" aria-hidden="true"></div>
+              <div class="avatar-inner"><span class="grad-text">EG</span></div>
+              <span class="avatar-status" aria-hidden="true"></span>
+              <button class="avatar-mate" type="button" aria-label="🧉">🧉</button>
+            </div>
+            <h3 class="pc-name">Elenio García Bustamante</h3>
+            <p class="pc-role" data-i18n="about.cardRole">Backend Developer</p>
+            <p class="pc-status"><span class="dot" aria-hidden="true"></span><span data-i18n="about.status">Online y con el mate listo</span></p>
+            <ul class="facts" id="facts"></ul>
+            <div class="pc-socials">
+              <a class="icon-btn" href="https://github.com/eleniogarcia" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://www.linkedin.com/in/elenio-garcia-bustamante-497587229" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              </a>
+            </div>
+          </aside>
+
+          <div class="about-text" id="aboutText" data-reveal="right"></div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCIA ================= -->
+    <section id="experiencia">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sections.experience.eyebrow">// experiencia</span>
+          <h2 class="section-title" data-i18n="sections.experience.title">Dónde estuve metiendo código</h2>
+          <p class="section-sub" data-i18n="sections.experience.sub">Sistemas reales, con usuarios reales y en producción.</p>
+        </header>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section id="proyectos">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sections.projects.eyebrow">// proyectos</span>
+          <h2 class="section-title" data-i18n="sections.projects.title">Cosas que construí (y andan)</h2>
+          <p class="section-sub" data-i18n="sections.projects.sub"></p>
+        </header>
+        <div class="filters" id="filters" role="group" aria-label="Filtros" data-reveal></div>
+        <div class="projects" id="projectsGrid"></div>
+        <p class="private-note" data-reveal data-i18n="ui.privateNote"></p>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section id="stack">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sections.stack.eyebrow">// stack</span>
+          <h2 class="section-title" data-i18n="sections.stack.title">Mi caja de herramientas</h2>
+          <p class="section-sub" data-i18n="sections.stack.sub"></p>
+        </header>
+      </div>
+      <div class="marquee" id="marquee1" data-reveal><div class="marquee-track"></div></div>
+      <div class="marquee reverse" id="marquee2" data-reveal><div class="marquee-track"></div></div>
+      <div class="container">
+        <div class="stack-grid" id="stackGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= FORMACIÓN ================= -->
+    <section id="formacion">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sections.education.eyebrow">// formación</span>
+          <h2 class="section-title" data-i18n="sections.education.title">Lo que estudié</h2>
+        </header>
+        <div class="edu-grid" id="eduGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-card" data-reveal="zoom">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <span class="eyebrow" data-i18n="sections.contact.eyebrow">// contacto</span>
+          <h2 class="contact-title" data-i18n="sections.contact.title">¿Charlamos? 🧉</h2>
+          <p class="contact-text" data-i18n="contact.text"></p>
+          <div class="contact-ctas">
+            <a class="btn btn-primary magnetic" href="https://www.linkedin.com/in/elenio-garcia-bustamante-497587229" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              <span data-i18n="contact.linkedin">Escribime por LinkedIn</span>
+            </a>
+            <a class="btn btn-ghost magnetic" href="https://github.com/eleniogarcia" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span data-i18n="contact.github">Mirá mi GitHub</span>
+            </a>
+          </div>
+          <p class="contact-note" data-i18n="contact.note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="logo" data-i18n-attr="aria-label:ui.home" aria-label="Ir al inicio"><span class="lt">&lt;</span>elenio<span class="lt">/&gt;</span></a>
+      <p class="made" data-i18n="ui.madeWith">Hecho con 💙, mucho código y algo de mate en Villa Mercedes, San Luis <img class="flag" src="assets/img/ar.svg" alt="Argentina" width="18" height="12"></p>
+      <p class="egg"><span data-i18n="ui.eggHint"></span> <button type="button" class="egg-btn" id="eggBtn" data-i18n="ui.eggClick">o tocá acá 🧉</button></p>
+      <p class="copy">© <span id="year">2026</span> <span data-i18n="ui.rights">Elenio García Bustamante</span></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" data-i18n-attr="aria-label:ui.toTop" aria-label="Volver arriba">
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle class="ring-p" id="ringP" cx="24" cy="24" r="20"/></svg>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>.preloader{display:none}</style>
+    <p class="noscript">Este sitio usa JavaScript para las animaciones. Mientras tanto, encontrame en
+      <a href="https://www.linkedin.com/in/elenio-garcia-bustamante-497587229">LinkedIn</a> o
+      <a href="https://github.com/eleniogarcia">GitHub</a>.</p>
+  </noscript>
+</body>
+</html>
