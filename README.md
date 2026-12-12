@@ -1,38 +1,29 @@
-# 🧉 eleniogarcia.github.io
+# eleniogarcia.github.io
 
-Mi portfolio personal: **[eleniogarcia.github.io](https://eleniogarcia.github.io)**
-
-Backend Developer (Node.js · Python · SQL) de Villa Mercedes, San Luis 🇦🇷. Cofundador de [SimpleBuy](https://simplebuy.com.ar).
+Mi portfolio: **[eleniogarcia.github.io](https://eleniogarcia.github.io)**
 
 ![Vista previa del portfolio](assets/img/og-image.png)
 
-## ✨ Qué tiene
+HTML, CSS y JavaScript, sin frameworks ni build. Está en español e inglés (`?lang=en`), con modo claro y oscuro, y respeta `prefers-reduced-motion`.
 
-- **Bilingüe (ES / EN)**: detecta el idioma del navegador y se puede cambiar con un botón (o compartir `?lang=en`).
-- **Modo claro / oscuro** con transición circular (View Transitions API).
-- **Animaciones**: constelación de partículas interactiva, terminal que tipea sola, notificaciones en vivo, contadores, timeline que se ilumina al scrollear, tarjetas con tilt 3D y spotlight, marquee de tecnologías.
-- **Accesible y liviano**: respeta `prefers-reduced-motion`, sin frameworks ni build, todo HTML + CSS + JS puro.
-- Easter egg: escribí `mate` en cualquier parte del sitio 😉
+## Cómo editarlo
 
-## 🛠️ Cómo editarlo
-
-Todo el contenido (textos, experiencia, proyectos, stack) vive en [`assets/js/data.js`](assets/js/data.js), en español y en inglés. Cambiás ahí y el sitio se arma solo.
+Todos los textos están en [`assets/js/data.js`](assets/js/data.js), en los dos idiomas.
 
 | Archivo | Para qué |
 | --- | --- |
-| `index.html` | Estructura de la página |
-| `assets/css/styles.css` | Estilos, temas y animaciones |
-| `assets/js/data.js` | Contenido en ES / EN |
-| `assets/js/main.js` | Interacciones y animaciones |
-| `assets/img/` | Capturas, favicon e imagen para compartir |
+| `assets/js/data.js` | Textos, proyectos y experiencia |
+| `assets/js/main.js` | Letras que se estiran, código de barras y scroll |
+| `assets/css/styles.css` | Estilos y temas |
+| `assets/icons/` | Íconos de [Devicon](https://devicon.dev) (MIT), guardados acá para no depender de un CDN |
+| `assets/fonts/` | [Archivo](https://github.com/Omnibus-Type/Archivo), de Omnibus-Type (OFL) |
 
-## 💻 Correrlo localmente
+El código de barras muestra mi actividad en GitHub y se actualiza solo todos los días desde [mi repo de perfil](https://github.com/eleniogarcia/eleniogarcia).
+
+## Correrlo localmente
 
 ```bash
 python -m http.server 8000
-# y abrí http://localhost:8000
 ```
 
-## 🚀 Deploy
-
-Se publica solo con **GitHub Pages** cada vez que hago push a `main`.
+Se publica con GitHub Pages en cada push a `main`.
